@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva de butacas | CineFuture</title>
+  <meta name="description" content="Elige sede, horario y butacas en CineFuture.">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <nav class="navbar navbar-expand-lg" aria-label="Menú principal">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html"><img src="img/logo-icono.png" alt="" class="marca-icono"><span>CineFuture</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto me-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="peliculas.html">Películas</a></li>
+            <li class="nav-item"><a class="nav-link" href="cines.html">Cines</a></li>
+            <li class="nav-item"><a class="nav-link" href="productos.html">Chocolatería</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          </ul>
+          <a class="btn btn-neon" href="peliculas.html"><i class="bi bi-ticket-perforated"></i> Comprar entradas</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <noscript><div class="container py-5"><div class="alert alert-warning">Activa JavaScript para reservar tus butacas.</div></div></noscript>
+
+    <section id="sin-pelicula" class="seccion d-none">
+      <div class="container text-center">
+        <h1>Primero elige una película</h1>
+        <p>Haz clic en un póster de la cartelera para reservar.</p>
+        <a class="btn btn-neon" href="peliculas.html">Ver películas</a>
+      </div>
+    </section>
+
+    <div id="reserva" class="d-none">
+      <div class="reloj" id="reloj">
+        <div class="container d-flex justify-content-between align-items-center gap-3">
+          <span><i class="bi bi-stopwatch-fill"></i> <span id="reloj-texto">Tiempo para completar tu compra</span></span>
+          <strong id="reloj-tiempo" role="timer">05:00</strong>
+        </div>
+        <div class="reloj-barra"><span id="reloj-barra"></span></div>
+      </div>
+
+      <section class="seccion pt-4">
+        <div class="container">
+          <div class="row g-4">
+            <aside class="col-lg-4">
+              <div class="panel">
+                <div class="d-flex gap-3 align-items-start mb-3">
+                  <img id="r-poster" class="r-poster" src="img/logo-icono.png" alt="">
+                  <div>
+                    <h1 id="r-titulo" class="h3"></h1>
+                    <p id="r-datos" class="mb-2"></p>
+                    <span id="r-estado" class="badge"></span>
+                    <p class="mt-2 mb-0"><a href="peliculas.html">Cambiar película</a></p>
+                  </div>
+                </div>
+                <fieldset class="mb-3">
+                  <legend>Versión</legend>
+                  <div id="r-versiones" class="opciones"></div>
+                </fieldset>
+                <div class="mb-3">
+                  <label for="r-sede" class="form-label">Sede</label>
+                  <select id="r-sede" class="form-select"></select>
+                </div>
+                <fieldset class="mb-3">
+                  <legend>Fecha</legend>
+                  <div id="r-fechas" class="opciones fechas"></div>
+                </fieldset>
+                <fieldset>
+                  <legend>Horario</legend>
+                  <div id="r-horas" class="opciones"></div>
+                </fieldset>
+              </div>
+            </aside>
+
+            <section class="col-lg-8" aria-labelledby="t-sala">
+              <div class="panel">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                  <h2 id="t-sala">Elige tus butacas</h2>
+                  <p id="r-tarifa" class="tarifa" aria-live="polite"></p>
+                </div>
+                <div class="pantalla" aria-hidden="true"><span>Pantalla</span></div>
+                <div id="r-mapa" class="sala" role="group" aria-label="Mapa de butacas"></div>
+                <ul class="leyenda list-unstyled">
+                  <li><span class="butaca muestra"></span> Libre</li>
+                  <li><span class="butaca muestra elegida"></span> Tu selección</li>
+                  <li><span class="butaca muestra ocupada"></span> Ocupada</li>
+                  <li><span class="butaca muestra comprada"></span> Comprada por ti</li>
+                </ul>
+                <div id="r-aviso" class="alert alert-neon d-none" role="alert"></div>
+              </div>
+
+              <div class="boleto" aria-live="polite">
+                <div>
+                  <p class="mb-1">Butacas: <strong id="r-lista">ninguna</strong></p>
+                  <p class="mb-0">Total: <strong id="r-total" class="boleto-total">S/ 0.00</strong></p>
+                </div>
+                <button type="button" id="r-continuar" class="btn btn-neon btn-lg" disabled>Continuar al pago</button>
+              </div>
+              <p class="mt-3 small"><button type="button" id="r-reiniciar" class="btn btn-link p-0">Reiniciar demostración (liberar mis butacas compradas)</button></p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pago simulado -->
+    <div class="modal fade" id="modal-pago" tabindex="-1" aria-labelledby="pago-titulo" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="form-pago">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="pago-titulo">Paga con Yape (simulado)</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <p id="pago-resumen"></p>
+            <label for="celular" class="form-label">Número de celular</label>
+            <input type="tel" class="form-control form-control-lg" id="celular" placeholder="999 999 999" maxlength="15" inputmode="numeric" required>
+            <div class="form-text">Demostración: no se valida ni se guarda el número y no se cobra dinero.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-neon btn-lg w-100" id="pago-boton">Yapear</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Compra exitosa -->
+    <div class="modal fade" id="modal-exito" tabindex="-1" aria-labelledby="exito-titulo" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content exito text-center">
+          <div class="modal-body">
+            <svg class="check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><path d="M29 52l15 15 28-31"/></svg>
+            <h2 id="exito-titulo">¡Entradas compradas exitosamente!</h2>
+            <dl id="exito-detalle" class="detalle"></dl>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button type="button" class="btn btn-neon" data-bs-dismiss="modal">Ver mis butacas</button>
+              <a class="btn btn-contorno" href="peliculas.html">Volver a la cartelera</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tiempo agotado -->
+    <div class="modal fade" id="modal-tiempo" tabindex="-1" aria-labelledby="tiempo-titulo" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-body py-4">
+            <p class="display-4 mb-2"><i class="bi bi-hourglass-bottom"></i></p>
+            <h2 id="tiempo-titulo">Se acabó el tiempo</h2>
+            <p>Liberamos las butacas que tenías seleccionadas. Empieza otra vez para completar tu compra.</p>
+            <div class="d-flex justify-content-center gap-2">
+              <button type="button" class="btn btn-neon" id="tiempo-reintentar">Empezar de nuevo</button>
+              <a class="btn btn-contorno" href="peliculas.html">Volver a la cartelera</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <img class="pie-logo" src="img/logo.png" alt="CineFuture Cinemas">
+          <p>El cine del mañana, hoy. Reserva tu butaca en línea y disfruta la función.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="pie-titulo">Explora</h2>
+          <ul class="list-unstyled">
+            <li><a href="peliculas.html">Películas</a></li>
+            <li><a href="cines.html">Cines</a></li>
+            <li><a href="productos.html">Chocolatería</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="pie-titulo">Empresa</h2>
+          <ul class="list-unstyled">
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="contacto.html#preguntas">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="pie-titulo">Enlaces externos</h2>
+          <ul class="list-unstyled">
+            <li><a href="https://www.gob.pe/cultura" target="_blank" rel="noopener">Ministerio de Cultura del Perú</a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Tráileres en YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pie-nota">Proyecto académico: CineFuture es una marca ficticia y no realiza cobros reales. Los pósters y tráileres pertenecen a sus respectivos titulares.</p>
+    </div>
+  </footer>
+
+  <button class="subir" type="button" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/reserva.js"></script>
+</body>
+</html>
